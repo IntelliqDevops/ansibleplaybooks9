@@ -1,0 +1,12 @@
+---
+- name: Create file on all server
+  hosts: all
+  tasks:
+    - name: File creation
+      file:
+        name: /tmp/file1
+        state: touch
+        owner: Anusha
+        group: root
+        mode: 750
+...

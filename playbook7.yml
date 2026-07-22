@@ -1,0 +1,23 @@
+---
+- name: Install git and clone a remote repo from github
+  hosts: all
+  tasks:
+    - name: Install git
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+    - name: Clone a repo from github
+      git:
+        repo: https://github.com/IntelliqDevops/maven.git
+        dest: /tmp/mygit
+    - name: Create a user
+      user:
+        name: Rani
+        password: intelliqit
+    - name: Change ownership and group ownershipf of the folder where code is downloaded
+      file:
+        name: /tmp/mygit
+        owner: Rani
+        group: Rani
+...
