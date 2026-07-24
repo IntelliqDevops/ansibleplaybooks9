@@ -1,0 +1,13 @@
+---
+- name: Implementing host scope variables for a single server
+  hosts: 172.31.20.165
+  tasks:
+    - name: Create user
+      user:
+        name: "{{a}}"
+        password: "{{b}}"
+        home: "{{c}}"
+        uid: "{{d}}"
+        shell: "{{e}}"
+        comment: "{{f}}"
+
