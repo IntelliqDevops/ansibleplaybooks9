@@ -1,0 +1,20 @@
+---
+- name: Implementing tags
+  hosts: all
+  tasks:
+    - name: Install tomcat10
+      apt:
+        name: tomcat10
+        state: present
+      tags: 
+        - tomcat_installation
+        - install
+        - never
+    - name: Install apache2
+      apt:
+        name: apache2
+        state: present
+      tags:
+        - apache_installation
+        - install
+...
