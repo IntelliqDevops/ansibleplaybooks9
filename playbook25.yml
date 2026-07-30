@@ -14,4 +14,8 @@
             name: git
             state: present
             update_cache: yes
+      always:
+        - name: Display success msg
+          debug:
+            msg: "Git installation done"
 
