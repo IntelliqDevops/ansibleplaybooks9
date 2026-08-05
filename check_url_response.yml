@@ -1,0 +1,9 @@
+---
+- name: check the apache response
+  uri:
+    url: "{{item}}"
+    status_code: 200
+  loop:
+    - http://172.31.16.92
+    - http://172.31.30.141
+...

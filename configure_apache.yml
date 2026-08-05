@@ -1,0 +1,16 @@
+---
+- name: Configure apache using child playbooks
+  hosts: all
+  serial: 
+     - 1
+     - 2
+     - 3
+  tasks:
+    - name: call multiple child playbook for configuring apache
+      include_tasks: "{{item}}"
+      loop:
+        - install.yml
+        - edit_index.yml
+        - restart.yml
+        - check_url_response.yml
+
