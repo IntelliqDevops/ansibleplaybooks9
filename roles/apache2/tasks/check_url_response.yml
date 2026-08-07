@@ -1,0 +1,11 @@
+---
+- name: Check apache respons eon all servers
+  uri:
+    url: "{{item}}"
+    status_code: 200
+  loop:
+    - http://54.176.226.55
+    - http://13.57.52.216
+    - http://18.145.41.18
+    - http://50.112.49.250 
+    - http://54.203.114.99
